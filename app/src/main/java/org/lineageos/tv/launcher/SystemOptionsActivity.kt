@@ -75,11 +75,32 @@ class SystemOptionsActivity : ModalActivity(R.layout.activity_system_options),
     private val kidsButton by lazy { findViewById<MaterialButton>(R.id.kidsMaterialButton)!! }
 
     // LightningOS: Kids profile tile label
+    private val kidsDefaultBackground by lazy { kidsButton.backgroundTintList }
+    private val kidsDefaultIcon by lazy { kidsButton.iconTint }
+
     private fun updateKidsButton() {
-        kidsButton.setText(
-            if (org.lineageos.tv.launcher.utils.KidsMode.isOn(this)) R.string.kids_profile_on
-            else R.string.kids_profile_off
+        val on = org.lineageos.tv.launcher.utils.KidsMode.isOn(this)
+        kidsDefaultBackground
+        kidsDefaultIcon
+        kidsButton.contentDescription = getString(
+            if (on) R.string.kids_profile_on else R.string.kids_profile_off
         )
+        kidsButton.tooltipText = kidsButton.contentDescription
+        if (on) {
+            kidsButton.backgroundTintList = android.content.res.ColorStateList.valueOf(
+                com.google.android.material.color.MaterialColors.getColor(
+                    kidsButton, com.google.android.material.R.attr.colorPrimary
+                )
+            )
+            kidsButton.iconTint = android.content.res.ColorStateList.valueOf(
+                com.google.android.material.color.MaterialColors.getColor(
+                    kidsButton, com.google.android.material.R.attr.colorOnPrimary
+                )
+            )
+        } else {
+            kidsButton.backgroundTintList = kidsDefaultBackground
+            kidsButton.iconTint = kidsDefaultIcon
+        }
     }
 
     // LightningOS: HDMI and other passthrough inputs (TVs only)
@@ -115,7 +136,12 @@ class SystemOptionsActivity : ModalActivity(R.layout.activity_system_options),
 
     // LightningOS: start the screensaver now
     private fun startScreensaver() {
-        val started = runCatching {
+        // When no screensaver is turned on, Android silently ignores the request,
+        // so send the user to the screensaver settings instead.
+        val enabled = runCatching {
+            android.provider.Settings.Secure.getInt(contentResolver, "screensaver_enabled") != 0
+        }.getOrDefault(true)
+        val started = enabled && runCatching {
             startActivity(
                 android.content.Intent(android.content.Intent.ACTION_MAIN)
                     .setClassName("com.android.systemui", "com.android.systemui.Somnambulator")
