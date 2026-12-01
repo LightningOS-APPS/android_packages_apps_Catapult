@@ -2,6 +2,8 @@
 
 ## LightningOS: Material 3 Expressive
 
+<p align="center"><img src="screenshots/catapult_demo.gif" width="560"></p>
+
 ![Catapult screenshots](screenshots/catapult_screenshots.jpg)
 
 This fork of the LineageOS Android TV launcher has a Material 3 Expressive redesign.
