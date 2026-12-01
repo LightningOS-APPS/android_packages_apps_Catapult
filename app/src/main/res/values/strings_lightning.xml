@@ -54,4 +54,5 @@
     <string name="kids_pin_length">The PIN must be 4 digits</string>
     <string name="kids_pin_mismatch">The PINs didn\'t match. Try again.</string>
     <string name="kids_wrong_pin">Wrong PIN</string>
+    <string name="frosted_glass">Frosted glass</string>
 </resources>
