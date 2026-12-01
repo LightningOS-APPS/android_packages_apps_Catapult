@@ -25,9 +25,9 @@
         android:clipChildren="false"
         android:clipToPadding="false"
         android:paddingLeft="48dp"
-        android:paddingTop="24dp"
+        android:paddingTop="8dp"
         android:paddingRight="48dp"
-        android:paddingBottom="100dp"
+        android:paddingBottom="32dp"
         android:verticalSpacing="25dp"
         app:focusOutEnd="true"
         app:focusOutFront="true" />
