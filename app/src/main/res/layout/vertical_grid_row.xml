@@ -5,7 +5,7 @@
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
+    android:layout_height="match_parent"
     android:orientation="vertical"
     android:clipChildren="false"
     android:clipToPadding="false">
@@ -22,7 +22,8 @@
     <androidx.leanback.widget.HorizontalGridView
         android:id="@+id/horizontal_grid"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/main_all_apps_row_height"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:layout_marginTop="8dp"
         android:clipChildren="false"
         android:clipToPadding="false"

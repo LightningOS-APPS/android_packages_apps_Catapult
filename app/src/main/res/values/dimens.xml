@@ -13,9 +13,9 @@
     <dimen name="favorite_card_width">127dp</dimen>
     <dimen name="favorite_card_radius">16dp</dimen>
     <dimen name="card_focus_elevation">10dp</dimen>
-    <dimen name="main_row_height">226dp</dimen>
-    <dimen name="main_app_row_height">156dp</dimen>
-    <dimen name="main_all_apps_row_height">188dp</dimen>
+    <dimen name="main_row_height">262dp</dimen>
+    <dimen name="main_app_row_height">190dp</dimen>
+    <dimen name="main_all_apps_row_height">222dp</dimen>
     <dimen name="modal_margin">8dp</dimen>
     <dimen name="notification_corner_radius">10dp</dimen>
 </resources>
