@@ -196,10 +196,6 @@ class MainActivity : AppCompatActivity(R.layout.activity_main),
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // LightningOS: frosted glass
-        glassApplied = FrostedGlass.isOn(this)
-        FrostedGlass.applyIfOn(this)
-
         // LightningOS: What's new, once after each update
         if (savedInstanceState == null) {
             ChangelogActivity.showIfUpdated(this)
@@ -282,15 +278,8 @@ class MainActivity : AppCompatActivity(R.layout.activity_main),
         }
     }
 
-    // LightningOS: frosted glass as applied when this screen was built
-    private var glassApplied = false
-
     override fun onResume() {
         super.onResume()
-        if (glassApplied != FrostedGlass.isOn(this)) {
-            recreate()
-            return
-        }
         updateContinueCard()
         updateWeather()
     }
@@ -308,8 +297,6 @@ class MainActivity : AppCompatActivity(R.layout.activity_main),
     private var pendingBackdrop: Runnable? = null
 
     override fun showBackdrop(drawable: android.graphics.drawable.Drawable?) {
-        // the frosted glass backdrop replaces the app-art one
-        if (glassApplied) return
         val backdrop = findViewById<ImageView>(R.id.backdrop) ?: return
         // a separate copy: the card's ImageView keeps using the original
         val copy = drawable?.constantState?.newDrawable(resources)?.mutate() ?: return

@@ -48,7 +48,6 @@ class ChangelogActivity : AppCompatActivity() {
             addView(list)
         }
         setContentView(scroll)
-        FrostedGlass.applyIfOn(this) // LightningOS
         scroll.requestFocus()
     }
 

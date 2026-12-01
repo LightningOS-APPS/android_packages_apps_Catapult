@@ -76,7 +76,7 @@
                 android:clipToPadding="false"
                 android:paddingStart="16dp"
                 android:paddingEnd="16dp"
-                android:weightSum="7">
+                android:weightSum="6">
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/sleepMaterialButton"
@@ -109,19 +109,6 @@
                     android:contentDescription="@string/kids_profile"
                     android:tooltipText="@string/kids_profile"
                     app:icon="@drawable/ic_kids"
-                    app:iconPadding="0dp" />
-
-                <!-- LightningOS: frosted glass on/off -->
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/glassMaterialButton"
-                    style="@style/SystemOptionsButtonStyle"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="6dp"
-                    android:layout_weight="1"
-                    android:contentDescription="@string/frosted_glass"
-                    android:tooltipText="@string/frosted_glass"
-                    app:icon="@drawable/ic_glass"
                     app:iconPadding="0dp" />
 
                 <!-- LightningOS -->

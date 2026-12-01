@@ -73,7 +73,6 @@ class SystemOptionsActivity : ModalActivity(R.layout.activity_system_options),
     private val screensaverButton by lazy { findViewById<MaterialButton>(R.id.screensaverMaterialButton)!! }
     private val inputsButton by lazy { findViewById<MaterialButton>(R.id.inputsMaterialButton)!! }
     private val kidsButton by lazy { findViewById<MaterialButton>(R.id.kidsMaterialButton)!! }
-    private val glassButton by lazy { findViewById<MaterialButton>(R.id.glassMaterialButton)!! }
 
     // LightningOS: Kids profile tile label
     private val kidsDefaultBackground by lazy { kidsButton.backgroundTintList }
@@ -170,25 +169,6 @@ class SystemOptionsActivity : ModalActivity(R.layout.activity_system_options),
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        // LightningOS: frosted glass switch (lit up while on)
-        if (FrostedGlass.isOn(this)) {
-            glassButton.backgroundTintList = android.content.res.ColorStateList.valueOf(
-                com.google.android.material.color.MaterialColors.getColor(
-                    glassButton, com.google.android.material.R.attr.colorPrimary
-                )
-            )
-            glassButton.iconTint = android.content.res.ColorStateList.valueOf(
-                com.google.android.material.color.MaterialColors.getColor(
-                    glassButton, com.google.android.material.R.attr.colorOnPrimary
-                )
-            )
-        }
-        glassButton.setOnClickListener {
-            // the home screen behind rebuilds itself when it comes back
-            FrostedGlass.set(this, !FrostedGlass.isOn(this))
-        }
-        FrostedGlass.applyIfOn(this)
 
         // LightningOS: screensaver, inputs, Kids profile
         screensaverButton.setOnClickListener { startScreensaver() }

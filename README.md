@@ -23,7 +23,6 @@ This fork of the LineageOS Android TV launcher has a Material 3 Expressive redes
 
 **Quick panel**
 - Rounder, taller tiles and a bigger clock
-- Frosted glass: a blurred, slowly drifting backdrop in your wallpaper colours behind frosted, translucent cards and tiles (lit up while on). Remembered
 - Screensaver: start it straight away
 - Inputs: switch to an HDMI or other input (shown only on devices with TV inputs)
 - Kids profile: choose the apps kids can use and set a 4-digit PIN. While it's on, only those apps show, TV rows and app menus are hidden, and settings, search, the quick panel and the weather location need the PIN. It limits what the launcher shows; it can't block every way out of it
