@@ -162,6 +162,45 @@
                 android:text="@string/sleep_timer"
                 app:icon="@drawable/ic_timer" />
 
+            <!-- LightningOS: screensaver and inputs -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/screensaverMaterialButton"
+                    style="@style/SystemOptionsButtonStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:text="@string/screensaver"
+                    app:icon="@drawable/ic_screensaver" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/inputsMaterialButton"
+                    style="@style/SystemOptionsButtonStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/inputs"
+                    app:icon="@drawable/ic_input" />
+            </LinearLayout>
+
+            <!-- LightningOS: Kids profile -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/kidsMaterialButton"
+                style="@style/SystemOptionsButtonStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="4dp"
+                android:text="@string/kids_profile_off"
+                app:icon="@drawable/ic_kids" />
+
         </LinearLayout>
 
         <androidx.constraintlayout.widget.ConstraintLayout

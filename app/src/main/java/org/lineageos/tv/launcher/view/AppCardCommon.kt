@@ -37,6 +37,7 @@ abstract class AppCardCommon @JvmOverloads constructor(
     // LightningOS: icon cards show their name inside the card, so only banners need the
     // name underneath on focus
     private var hasBanner = false
+    private var backdropArt: android.graphics.drawable.Drawable? = null
 
     private var uninstallable: Boolean = true
 
@@ -48,6 +49,8 @@ abstract class AppCardCommon @JvmOverloads constructor(
         setOnFocusChangeListener { _, hasFocus ->
             nameView.isInvisible = !hasFocus || !hasBanner
             if (hasFocus) {
+                // LightningOS: blurred backdrop of the focused app
+                BackdropHost.from(context)?.showBackdrop(backdropArt)
                 nameView.postDelayed({ nameView.isSelected = true }, 2000)
             } else {
                 nameView.isSelected = false
@@ -65,6 +68,7 @@ abstract class AppCardCommon @JvmOverloads constructor(
 
         nameView.text = appInfo.label
         iconView.setImageDrawable(appInfo.icon)
+        backdropArt = appInfo.icon
 
         if (appInfo is LeanbackAppInfo) {
             uninstallable = appInfo.isUninstallable()
@@ -72,6 +76,7 @@ abstract class AppCardCommon @JvmOverloads constructor(
             if (appInfo.banner != null) {
                 // App with a banner
                 bannerView.setImageDrawable(appInfo.banner)
+                backdropArt = appInfo.banner
                 bannerView.visibility = VISIBLE
                 iconContainer.visibility = GONE
                 hasBanner = true
@@ -104,6 +109,8 @@ abstract class AppCardCommon @JvmOverloads constructor(
     }
 
     fun showPopupMenu() {
+        if (org.lineageos.tv.launcher.utils.KidsMode.isOn(context)) return
+
         val popupMenu = PopupMenu(context, this, Gravity.START, 0, R.style.PopupMenu)
         popupMenu.menuInflater.inflate(menuResId, popupMenu.menu)
         popupMenu.setForceShowIcon(true)

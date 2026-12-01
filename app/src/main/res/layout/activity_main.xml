@@ -3,33 +3,54 @@
      SPDX-FileCopyrightText: The LineageOS Project
      SPDX-License-Identifier: Apache-2.0
 -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:layout_height="match_parent">
 
-    <include
-        layout="@layout/top_bar"
+    <!-- LightningOS: blurred backdrop of the focused app -->
+    <ImageView
+        android:id="@+id/backdrop"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="match_parent"
+        android:alpha="0"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop" />
 
-    <!-- LightningOS: reopen the last app -->
-    <include layout="@layout/continue_card" />
-
-    <androidx.leanback.widget.VerticalGridView
-        android:id="@+id/main_vertical_grid"
+    <View
+        android:id="@+id/backdropScrim"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:clipChildren="false"
-        android:clipToPadding="false"
-        android:paddingLeft="48dp"
-        android:paddingTop="8dp"
-        android:paddingRight="48dp"
-        android:paddingBottom="32dp"
-        android:verticalSpacing="25dp"
-        app:focusOutEnd="true"
-        app:focusOutFront="true" />
+        android:layout_height="match_parent"
+        android:alpha="0.62"
+        android:background="?attr/colorSurface" />
 
-</LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <include
+            layout="@layout/top_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <!-- LightningOS: reopen the last app -->
+        <include layout="@layout/continue_card" />
+
+        <androidx.leanback.widget.VerticalGridView
+            android:id="@+id/main_vertical_grid"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:paddingLeft="48dp"
+            android:paddingTop="8dp"
+            android:paddingRight="48dp"
+            android:paddingBottom="32dp"
+            android:verticalSpacing="25dp"
+            app:focusOutEnd="true"
+            app:focusOutFront="true" />
+
+    </LinearLayout>
+</FrameLayout>

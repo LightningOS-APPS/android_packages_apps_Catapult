@@ -19,6 +19,10 @@
         <item>Hide apps: long-press an app and choose Hide; bring them back from Hidden apps</item>
         <item>Sort All apps A to Z, by most used or by recently installed (long-press an app, Sort apps)</item>
         <item>Sleep timer in the quick panel: 15 minutes to 2 hours</item>
+        <item>Blurred backdrop of the focused app behind the rows</item>
+        <item>Weather on the top bar: pick your city once (Open-Meteo, no account needed)</item>
+        <item>Screensaver and Inputs tiles in the quick panel</item>
+        <item>Kids profile: only chosen apps, with a PIN for settings and turning it off</item>
         <item>What\'s new screen, opened from the quick panel</item>
         <item>Crash reports appear on screen with a Copy button</item>
     </string-array>

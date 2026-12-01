@@ -53,7 +53,8 @@ import org.lineageos.tv.launcher.viewmodels.LauncherViewModel
 import org.lineageos.tv.launcher.viewmodels.NotificationViewModel
 import java.util.Locale
 
-class MainActivity : AppCompatActivity(R.layout.activity_main) {
+class MainActivity : AppCompatActivity(R.layout.activity_main),
+    org.lineageos.tv.launcher.view.BackdropHost {
     // View models
     private val model: LauncherViewModel by viewModels()
     private val batteryModel: BatteryViewModel by viewModels()
@@ -96,8 +97,16 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
             lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 combine(
                     model.watchNextPrograms,
-                    model.channelsToPrograms
-                ) { watchNextPrograms, channels ->
+                    model.channelsToPrograms,
+                    org.lineageos.tv.launcher.utils.AppListPrefs.changes(this@MainActivity)
+                ) { watchNextPrograms, allChannels, _ ->
+                    // LightningOS: Kids profile shows only the All apps row
+                    val kids = org.lineageos.tv.launcher.utils.KidsMode.isOn(this@MainActivity)
+                    val channels = if (kids) {
+                        allChannels.filter { it.first.id == InternalChannel.ALL_APPS.id }
+                    } else {
+                        allChannels
+                    }
                     channels.mapNotNull { channel ->
                         // Check if "Watch Next" should be skipped
                         if (channel.first.id == InternalChannel.WATCH_NEXT.id && watchNextPrograms.isEmpty()) {
@@ -193,12 +202,32 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
         }
 
         settingButton.setOnClickListener {
-            startActivity(Intent(android.provider.Settings.ACTION_SETTINGS))
+            org.lineageos.tv.launcher.utils.KidsMode.guard(this) {
+                startActivity(Intent(android.provider.Settings.ACTION_SETTINGS))
+            }
         }
 
         notificationCountTextView.setOnClickListener {
-            startActivity(Intent(this@MainActivity, SystemOptionsActivity::class.java))
+            org.lineageos.tv.launcher.utils.KidsMode.guard(this) {
+                startActivity(Intent(this@MainActivity, SystemOptionsActivity::class.java))
+            }
         }
+
+        // LightningOS: weather pill
+        findViewById<TextView>(R.id.weatherTextView).setOnClickListener {
+            org.lineageos.tv.launcher.utils.KidsMode.guard(this) {
+                org.lineageos.tv.launcher.utils.Weather.askForCity(this, lifecycleScope) {
+                    updateWeather()
+                }
+            }
+        }
+
+        // LightningOS: blurred backdrop
+        findViewById<ImageView>(R.id.backdrop).setRenderEffect(
+            android.graphics.RenderEffect.createBlurEffect(
+                80f, 80f, android.graphics.Shader.TileMode.CLAMP
+            )
+        )
 
         val assistIntent = Intent(Intent.ACTION_ASSIST)
         assistIntent.resolveActivity(packageManager)?.also {
@@ -252,6 +281,36 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
     override fun onResume() {
         super.onResume()
         updateContinueCard()
+        updateWeather()
+    }
+
+    // LightningOS: weather pill text
+    private fun updateWeather() {
+        val pill = findViewById<TextView>(R.id.weatherTextView) ?: return
+        org.lineageos.tv.launcher.utils.Weather.load(this, lifecycleScope) { text ->
+            pill.text = text ?: getString(R.string.weather_add)
+        }
+    }
+
+    // LightningOS: blurred backdrop of the focused app, cross-faded
+    private val backdropHandler = android.os.Handler(android.os.Looper.getMainLooper())
+    private var pendingBackdrop: Runnable? = null
+
+    override fun showBackdrop(drawable: android.graphics.drawable.Drawable?) {
+        val backdrop = findViewById<ImageView>(R.id.backdrop) ?: return
+        // a separate copy: the card's ImageView keeps using the original
+        val copy = drawable?.constantState?.newDrawable(resources)?.mutate() ?: return
+        pendingBackdrop?.let { backdropHandler.removeCallbacks(it) }
+        pendingBackdrop = Runnable {
+            backdrop.animate().cancel()
+            backdrop.animate().alpha(0f).setDuration(120).withEndAction {
+                backdrop.setImageDrawable(copy)
+                backdrop.animate().alpha(1f).setDuration(300).start()
+            }.start()
+        }.also {
+            // wait until focus settles, so fast scrolling doesn't flicker
+            backdropHandler.postDelayed(it, 180)
+        }
     }
 
     // LightningOS: Continue card for the last app launched from Catapult
@@ -265,7 +324,9 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
         val appInfo = packageName?.let {
             runCatching { packageManager.getApplicationInfo(it, 0) }.getOrNull()
         }
-        if (packageName == null || launchIntent == null || appInfo == null) {
+        if (packageName == null || launchIntent == null || appInfo == null ||
+            !org.lineageos.tv.launcher.utils.KidsMode.isAllowed(this, packageName)
+        ) {
             card.visibility = View.GONE
             return
         }
@@ -306,14 +367,16 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
 
     private fun setupAssistantButtons(assistIntent: Intent) {
         voiceAssistantButton.setOnClickListener {
-            startActivity(assistIntent)
+            org.lineageos.tv.launcher.utils.KidsMode.guard(this) { startActivity(assistIntent) }
         }
 
         val keyboardAssistantIntent = Intent(assistIntent).apply {
             putExtra(Intent.EXTRA_ASSIST_INPUT_HINT_KEYBOARD, true)
         }
         keyboardAssistantButton.setOnClickListener {
-            startActivity(keyboardAssistantIntent)
+            org.lineageos.tv.launcher.utils.KidsMode.guard(this) {
+                startActivity(keyboardAssistantIntent)
+            }
         }
 
         val transition = Slide().apply {
@@ -322,7 +385,9 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
         }
         // LightningOS: on touch screens there's no focus, so a tap opens the assistant
         assistantHintImageView.setOnClickListener {
-            runCatching { startActivity(assistIntent) }
+            org.lineageos.tv.launcher.utils.KidsMode.guard(this) {
+                runCatching { startActivity(assistIntent) }
+            }
         }
 
         assistantHintImageView.setOnFocusChangeListener { _, hasFocus ->

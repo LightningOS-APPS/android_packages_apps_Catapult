@@ -70,6 +70,65 @@ class SystemOptionsActivity : ModalActivity(R.layout.activity_system_options),
     private val sleepMaterialButton by lazy { findViewById<MaterialButton>(R.id.sleepMaterialButton)!! }
     private val whatsNewButton by lazy { findViewById<MaterialButton>(R.id.whatsNewMaterialButton)!! }
     private val sleepTimerButton by lazy { findViewById<MaterialButton>(R.id.sleepTimerMaterialButton)!! }
+    private val screensaverButton by lazy { findViewById<MaterialButton>(R.id.screensaverMaterialButton)!! }
+    private val inputsButton by lazy { findViewById<MaterialButton>(R.id.inputsMaterialButton)!! }
+    private val kidsButton by lazy { findViewById<MaterialButton>(R.id.kidsMaterialButton)!! }
+
+    // LightningOS: Kids profile tile label
+    private fun updateKidsButton() {
+        kidsButton.setText(
+            if (org.lineageos.tv.launcher.utils.KidsMode.isOn(this)) R.string.kids_profile_on
+            else R.string.kids_profile_off
+        )
+    }
+
+    // LightningOS: HDMI and other passthrough inputs (TVs only)
+    private fun passthroughInputs(): List<android.media.tv.TvInputInfo> = runCatching {
+        getSystemService(android.media.tv.TvInputManager::class.java)
+            ?.tvInputList.orEmpty()
+            .filter { it.isPassthroughInput }
+    }.getOrDefault(emptyList())
+
+    private fun showInputs() {
+        val inputs = passthroughInputs()
+        if (inputs.isEmpty()) {
+            android.widget.Toast.makeText(this, R.string.no_inputs, android.widget.Toast.LENGTH_SHORT).show()
+            return
+        }
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.inputs)
+            .setItems(inputs.map { it.loadLabel(this).toString() }.toTypedArray()) { _, which ->
+                runCatching {
+                    startActivity(
+                        android.content.Intent(
+                            android.content.Intent.ACTION_VIEW,
+                            android.media.tv.TvContract.buildChannelUriForPassthroughInput(
+                                inputs[which].id
+                            )
+                        )
+                    )
+                    finish()
+                }
+            }
+            .show()
+    }
+
+    // LightningOS: start the screensaver now
+    private fun startScreensaver() {
+        val started = runCatching {
+            startActivity(
+                android.content.Intent(android.content.Intent.ACTION_MAIN)
+                    .setClassName("com.android.systemui", "com.android.systemui.Somnambulator")
+                    .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+        }.isSuccess
+        if (!started) {
+            runCatching {
+                startActivity(android.content.Intent(android.provider.Settings.ACTION_DREAM_SETTINGS))
+            }
+        }
+        finish()
+    }
 
     // LightningOS
     private fun updateSleepTimerButton() {
@@ -84,6 +143,16 @@ class SystemOptionsActivity : ModalActivity(R.layout.activity_system_options),
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // LightningOS: screensaver, inputs, Kids profile
+        screensaverButton.setOnClickListener { startScreensaver() }
+        inputsButton.setOnClickListener { showInputs() }
+        inputsButton.visibility =
+            if (passthroughInputs().isEmpty()) android.view.View.GONE else android.view.View.VISIBLE
+        updateKidsButton()
+        kidsButton.setOnClickListener {
+            org.lineageos.tv.launcher.utils.KidsMode.toggle(this) { updateKidsButton() }
+        }
 
         // LightningOS
         whatsNewButton.setOnClickListener {

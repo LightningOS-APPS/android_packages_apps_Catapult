@@ -21,7 +21,9 @@ object AppListPrefs {
     private const val KEY_HIDDEN = "lightning_hidden_apps"
     private const val KEY_SORT = "lightning_apps_sort"
     private const val KEY_LAUNCHES = "lightning_launch_counts"
-    private val KEYS = setOf(KEY_HIDDEN, KEY_SORT, KEY_LAUNCHES)
+    private val KEYS = setOf(
+        KEY_HIDDEN, KEY_SORT, KEY_LAUNCHES, KidsMode.KEY_ON, KidsMode.KEY_ALLOWED
+    )
 
     private fun prefs(context: Context) = PreferenceManager.getDefaultSharedPreferences(context)
 
@@ -66,7 +68,10 @@ object AppListPrefs {
     /** Applies hiding and sorting to the installed apps (which arrive sorted by name). */
     fun <T : Launchable> apply(context: Context, apps: List<T>): List<T> {
         val hidden = hidden(context)
+        // LightningOS: Kids profile shows only the allowed apps
+        val kidsAllowed = if (KidsMode.isOn(context)) KidsMode.allowed(context) else null
         val visible = apps.filterNot { it.packageName in hidden }
+            .filter { kidsAllowed == null || it.packageName in kidsAllowed }
         return when (sort(context)) {
             Sort.NAME -> visible
             Sort.MOST_USED -> {

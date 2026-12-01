@@ -68,6 +68,27 @@
             app:drawableStartCompat="@drawable/ic_battery_3_bar"
             tools:text="50 %" />
 
+        <!-- LightningOS: weather -->
+        <TextView
+            android:id="@+id/weatherTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/top_bar_pill"
+            android:clickable="true"
+            android:drawablePadding="8dp"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:paddingStart="14dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="10dp"
+            android:text="@string/weather_add"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textColor="@color/settings_color"
+            app:drawableStartCompat="@drawable/ic_weather"
+            app:drawableTint="@color/settings_color" />
+
         <TextClock
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

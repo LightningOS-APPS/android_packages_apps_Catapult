@@ -12,6 +12,8 @@ This fork of the LineageOS Android TV launcher has a Material 3 Expressive redes
 - Continue card at the top reopens the last app you launched from Catapult
 - Pill-shaped search, notifications and settings buttons, and a bigger clock
 - Larger row titles with their own space above the cards
+- Blurred backdrop of the focused app's banner or icon behind the rows
+- Weather pill on the top bar: choose your city once; current temperature and conditions from Open-Meteo (free, no account or location permission), refreshed every 30 minutes
 
 **All apps**
 - Hide apps: long-press an app and choose Hide. Long-press any app and choose Hidden apps to bring them back
@@ -19,6 +21,9 @@ This fork of the LineageOS Android TV launcher has a Material 3 Expressive redes
 
 **Quick panel**
 - Rounder, taller tiles and a bigger clock
+- Screensaver: start it straight away
+- Inputs: switch to an HDMI or other input (shown only on devices with TV inputs)
+- Kids profile: choose the apps kids can use and set a 4-digit PIN. While it's on, only those apps show, TV rows and app menus are hidden, and settings, search, the quick panel and the weather location need the PIN. It limits what the launcher shows; it can't block every way out of it
 - Sleep timer: turn the TV off after 15, 30, 60, 90 or 120 minutes (system builds only)
 - What's new button
 
