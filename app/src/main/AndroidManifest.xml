@@ -74,6 +74,14 @@
             </intent-filter>
         </activity>
 
+        <!-- LightningOS: crash report screen, in its own process so it survives a crash -->
+        <activity
+            android:name=".CrashActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:process=":crash"
+            android:theme="@android:style/Theme.DeviceDefault" />
+
         <activity
             android:name=".AddFavoriteActivity"
             android:theme="@style/Theme.Catapult.SideActivity" />

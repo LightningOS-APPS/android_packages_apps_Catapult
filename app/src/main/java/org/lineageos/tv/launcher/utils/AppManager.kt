@@ -62,7 +62,7 @@ object AppManager {
         // Essential packages (SettingsLib's isEssentialPackage) are all system apps, so the
         // FLAG_SYSTEM check already covers them. This keeps the Gradle build free of SettingsLib.
         return (app.flags and FLAG_SYSTEM) == 0 &&
-                !app.isSignedWithPlatformKey
+                !runCatching { app.isSignedWithPlatformKey }.getOrDefault(false)
     }
 
     fun isSystemApp(context: Context): Boolean {
