@@ -97,7 +97,8 @@ object FrostedGlass {
         live = if (liveSource != null && snapshot != null) LiveBlur(liveSource, snapshot) else null
         activity.window.statusBarColor = Color.TRANSPARENT
         activity.window.navigationBarColor = Color.TRANSPARENT
-        val content = activity.findViewById<ViewGroup>(android.R.id.content) ?: return
+        // the whole window (not just the content area), so action bars frost too
+        val content = activity.window.decorView as? ViewGroup ?: return
         if (content.findViewWithTag<View>(TAG) != null) return
         if (backdrop) {
             content.addView(
