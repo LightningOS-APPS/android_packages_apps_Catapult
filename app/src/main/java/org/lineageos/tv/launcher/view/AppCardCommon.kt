@@ -32,6 +32,11 @@ abstract class AppCardCommon @JvmOverloads constructor(
     private val iconContainer by lazy { findViewById<LinearLayout>(R.id.app_with_icon)!! }
     private val iconView by lazy { findViewById<ImageView>(R.id.app_icon)!! }
     protected val nameView by lazy { findViewById<TextView>(R.id.app_name)!! }
+    private val labelView by lazy { findViewById<TextView>(R.id.app_label) }
+
+    // LightningOS: icon cards show their name inside the card, so only banners need the
+    // name underneath on focus
+    private var hasBanner = false
 
     private var uninstallable: Boolean = true
 
@@ -41,7 +46,7 @@ abstract class AppCardCommon @JvmOverloads constructor(
 
     private fun setupNameMarquee() {
         setOnFocusChangeListener { _, hasFocus ->
-            nameView.isInvisible = !hasFocus
+            nameView.isInvisible = !hasFocus || !hasBanner
             if (hasFocus) {
                 nameView.postDelayed({ nameView.isSelected = true }, 2000)
             } else {
@@ -56,6 +61,7 @@ abstract class AppCardCommon @JvmOverloads constructor(
         // Reset
         bannerView.visibility = GONE
         iconContainer.visibility = VISIBLE
+        hasBanner = false
 
         nameView.text = appInfo.label
         iconView.setImageDrawable(appInfo.icon)
@@ -68,8 +74,33 @@ abstract class AppCardCommon @JvmOverloads constructor(
                 bannerView.setImageDrawable(appInfo.banner)
                 bannerView.visibility = VISIBLE
                 iconContainer.visibility = GONE
+                hasBanner = true
             }
         }
+
+        if (!hasBanner) {
+            styleIconCard(appInfo)
+        }
+    }
+
+    // LightningOS: tint icon cards with the icon's colour and show the name inside
+    private fun styleIconCard(appInfo: Launchable) {
+        labelView?.text = appInfo.label
+        val color = org.lineageos.tv.launcher.utils.IconColors
+            .dominant(appInfo.packageName, appInfo.icon)
+        if (color == null) {
+            iconContainer.backgroundTintList = null
+            labelView?.setTextColor(
+                com.google.android.material.color.MaterialColors.getColor(
+                    this, com.google.android.material.R.attr.colorOnSecondaryContainer
+                )
+            )
+            return
+        }
+        val colors = org.lineageos.tv.launcher.utils.IconColors.forCard(context, color)
+        iconContainer.backgroundTintList =
+            android.content.res.ColorStateList.valueOf(colors.container)
+        labelView?.setTextColor(colors.content)
     }
 
     fun showPopupMenu() {

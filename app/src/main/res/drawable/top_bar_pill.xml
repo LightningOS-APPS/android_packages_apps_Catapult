@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- LightningOS: pill behind top bar buttons -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape>
+            <corners android:radius="999dp" />
+            <solid android:color="?attr/colorSecondaryContainer" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <corners android:radius="999dp" />
+            <solid android:color="?attr/colorSurfaceContainerHigh" />
+        </shape>
+    </item>
+</selector>

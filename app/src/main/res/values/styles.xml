@@ -30,6 +30,9 @@
         <item name="android:textColor">@color/system_options_button_content_tint</item>
         <item name="android:stateListAnimator">@animator/system_options_button_state_animator</item>
         <item name="android:textColorLink">@color/system_options_button_content_secondary_tint</item>
+        <!-- LightningOS: rounder, taller tiles -->
+        <item name="cornerRadius">24dp</item>
+        <item name="android:minHeight">64dp</item>
     </style>
 
     <style name="TwoLineSystemOptionsButtonStyle" parent="@style/SystemOptionsButtonStyle">
@@ -59,9 +62,9 @@
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_margin">8dp</item>
-        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
-        <item name="android:backgroundTint">?attr/colorSecondaryContainer</item>
-        <item name="android:padding">4dp</item>
+        <item name="android:background">@drawable/top_bar_pill</item>
+        <item name="android:backgroundTint">@null</item>
+        <item name="android:padding">12dp</item>
         <item name="android:stateListAnimator">@animator/app_card_state_animator</item>
         <item name="tint">@color/settings_color</item>
     </style>

@@ -239,6 +239,46 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        updateContinueCard()
+    }
+
+    // LightningOS: Continue card for the last app launched from Catapult
+    private fun updateContinueCard() {
+        val card = findViewById<View>(R.id.continueCard) ?: return
+        val packageName = org.lineageos.tv.launcher.utils.RecentApp.get(this)
+        val launchIntent = packageName?.let {
+            packageManager.getLeanbackLaunchIntentForPackage(it)
+                ?: packageManager.getLaunchIntentForPackage(it)
+        }
+        val appInfo = packageName?.let {
+            runCatching { packageManager.getApplicationInfo(it, 0) }.getOrNull()
+        }
+        if (packageName == null || launchIntent == null || appInfo == null) {
+            card.visibility = View.GONE
+            return
+        }
+
+        val label = packageManager.getApplicationLabel(appInfo).toString()
+        val icon = packageManager.getApplicationIcon(appInfo)
+        findViewById<ImageView>(R.id.continueIcon).setImageDrawable(icon)
+        findViewById<TextView>(R.id.continueTitle).text = label
+        card.contentDescription = "${getString(R.string.continue_watching)} $label"
+
+        org.lineageos.tv.launcher.utils.IconColors.dominant(packageName, icon)?.let { color ->
+            val colors = org.lineageos.tv.launcher.utils.IconColors.forCard(this, color)
+            card.backgroundTintList = android.content.res.ColorStateList.valueOf(colors.container)
+            findViewById<TextView>(R.id.continueTitle).setTextColor(colors.content)
+            findViewById<TextView>(R.id.continueSubtitle).setTextColor(colors.content)
+        }
+
+        card.setOnClickListener {
+            runCatching { startActivity(launchIntent) }
+        }
+        card.visibility = View.VISIBLE
+    }
+
     override fun onStart() {
         super.onStart()
         if (NotificationUtils.notificationPermissionGranted(this)) {

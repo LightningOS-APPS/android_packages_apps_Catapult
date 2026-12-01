@@ -22,8 +22,10 @@
         android:id="@+id/assistantHintImageView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:background="@drawable/top_bar_pill"
         android:contentDescription="@string/search"
         android:focusable="true"
+        android:padding="12dp"
         android:src="@drawable/ic_search" />
 
     <LinearLayout
@@ -69,8 +71,8 @@
         <TextClock
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="32dp"
-            android:textAppearance="?attr/textAppearanceTitleMedium" />
+            android:layout_marginEnd="24dp"
+            android:textAppearance="?attr/textAppearanceHeadlineSmall" />
 
         <TextView
             android:id="@+id/notificationCountTextView"

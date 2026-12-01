@@ -64,7 +64,7 @@
                     <TextClock
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textAppearance="?attr/textAppearanceHeadlineLarge" />
+                        android:textAppearance="?attr/textAppearanceDisplaySmall" />
 
                 </LinearLayout>
             </LinearLayout>

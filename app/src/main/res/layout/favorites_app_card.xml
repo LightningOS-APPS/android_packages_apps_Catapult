@@ -29,7 +29,8 @@
             android:background="@drawable/favorite_card_border_only"
             android:clipChildren="true"
             android:clipToOutline="true"
-            android:duplicateParentState="true">
+            android:duplicateParentState="true"
+            android:foreground="@drawable/favorite_card_focus_ring">
 
             <ImageView
                 android:id="@+id/app_banner"
@@ -54,6 +55,17 @@
                     android:layout_width="32dp"
                     android:layout_height="32dp"
                     android:importantForAccessibility="no" />
+                <!-- LightningOS: app name inside icon cards -->
+                <TextView
+                    android:id="@+id/app_label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingHorizontal="10dp"
+                    android:textAppearance="?attr/textAppearanceLabelLarge" />
 
             </LinearLayout>
 
