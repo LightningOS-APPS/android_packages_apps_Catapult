@@ -48,7 +48,9 @@ fun ContentResolver.queryFlow(
         }
     }
 
-    registerContentObserver(uri, true, observer)
+    // LightningOS: devices without the provider (e.g. phones running the debug build) throw
+    // here. Skip live updates there; the one-off query below just comes back empty.
+    val observing = runCatching { registerContentObserver(uri, true, observer) }.isSuccess
 
     // The first set of values must always be generated and cannot (shouldn't) be cancelled.
     launch(Dispatchers.IO) {
@@ -61,7 +63,9 @@ fun ContentResolver.queryFlow(
 
     awaitClose {
         // Stop receiving content changes.
-        unregisterContentObserver(observer)
+        if (observing) {
+            unregisterContentObserver(observer)
+        }
         // Cancel any possibly running query.
         cancellationSignal.cancel()
     }
