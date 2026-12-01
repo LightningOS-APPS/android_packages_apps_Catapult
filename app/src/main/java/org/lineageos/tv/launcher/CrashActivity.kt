@@ -32,7 +32,7 @@ class CrashActivity : Activity() {
         val trace = intent.getStringExtra(EXTRA_TRACE).orEmpty()
         val pad = (24 * resources.displayMetrics.density).toInt()
 
-        val text = TextView(this).apply {
+        val traceView = TextView(this).apply {
             this.text = trace
             setTextIsSelectable(true)
             textSize = 12f
@@ -63,7 +63,7 @@ class CrashActivity : Activity() {
                 addView(copy)
                 addView(close)
             })
-            addView(ScrollView(this@CrashActivity).apply { addView(text) })
+            addView(ScrollView(this@CrashActivity).apply { addView(traceView) })
         })
         copy.requestFocus()
     }
