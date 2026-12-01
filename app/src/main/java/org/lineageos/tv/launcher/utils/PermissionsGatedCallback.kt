@@ -47,7 +47,11 @@ class PermissionsGatedCallback private constructor(
         ActivityResultContracts.RequestMultiplePermissions()
     ) {
         if (it.isNotEmpty()) {
-            if (!PermissionsUtils.mainPermissionsGranted(getContext())) {
+            // LightningOS: phones (debug builds) can't grant the TV listings permission.
+            // Carry on there with the TV rows empty; real TVs still require it.
+            val isTv = getContext().packageManager
+                .hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK)
+            if (!PermissionsUtils.mainPermissionsGranted(getContext()) && isTv) {
                 Toast.makeText(
                     getContext(), R.string.app_permissions_toast, Toast.LENGTH_SHORT
                 ).show()
