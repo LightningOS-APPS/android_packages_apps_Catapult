@@ -14,8 +14,6 @@ import androidx.preference.PreferenceManager
 import org.lineageos.tv.launcher.ext.favoriteApps
 import org.lineageos.tv.launcher.model.LeanbackAppInfo
 
-import com.android.settingslib.Utils as SettingsLibUtils
-
 object AppManager {
     fun updateFavoriteApps(context: Context, installedApps: List<LeanbackAppInfo>) {
         val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context)
@@ -61,13 +59,10 @@ object AppManager {
     }
 
     fun uninstallable(app: ApplicationInfo, context: Context): Boolean {
+        // Essential packages (SettingsLib's isEssentialPackage) are all system apps, so the
+        // FLAG_SYSTEM check already covers them. This keeps the Gradle build free of SettingsLib.
         return (app.flags and FLAG_SYSTEM) == 0 &&
-                !app.isSignedWithPlatformKey &&
-                !SettingsLibUtils.isEssentialPackage(
-                    context.resources,
-                    context.packageManager,
-                    app.packageName
-                )
+                !app.isSignedWithPlatformKey
     }
 
     fun isSystemApp(context: Context): Boolean {
