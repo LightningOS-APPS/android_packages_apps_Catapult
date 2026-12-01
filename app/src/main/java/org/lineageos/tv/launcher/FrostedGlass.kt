@@ -25,6 +25,7 @@ import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.os.Handler
 import android.os.Looper
+import android.view.TextureView
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
@@ -94,7 +95,7 @@ object FrostedGlass {
     ) {
         applied[activity] = isOn(activity)
         if (!isOn(activity)) return
-        live = if (liveSource != null && snapshot != null) LiveBlur(liveSource, snapshot) else null
+        live = if (liveSource != null) LiveBlur(liveSource, snapshot) else null
         activity.window.statusBarColor = Color.TRANSPARENT
         activity.window.navigationBarColor = Color.TRANSPARENT
         // the whole window (not just the content area), so action bars frost too
@@ -150,7 +151,7 @@ object FrostedGlass {
         }
         frosted.add(mutated)
         frosted.add(background)
-        if (blur != null && !container) {
+        if (blur != null && !container && !insidePane(view)) {
             // real frosted glass: the blurred live content is drawn behind the pane
             val pane = BlurPaneDrawable(mutated, view, blur)
             frosted.add(pane)
@@ -162,25 +163,38 @@ object FrostedGlass {
 
     private var live: LiveBlur? = null
 
+    /** True when an ancestor already draws the blur, so this view just stays a light tint. */
+    private fun insidePane(view: View): Boolean {
+        var p = view.parent
+        while (p is View) {
+            if (p.background is BlurPaneDrawable) return true
+            p = p.parent
+        }
+        return false
+    }
+
     /**
-     * Keeps a small, smoothed copy of a live view (the camera preview) and redraws the panes
-     * over it about 12 times a second.
+     * Keeps a tiny, blurred copy of a live view (the camera preview) and redraws the panes over
+     * it about 15 times a second. A TextureView is copied straight into a small reusable bitmap
+     * on the GPU, so this stays cheap; other views fall back to [snapshot].
      */
-    private class LiveBlur(val source: View, val snapshot: () -> Bitmap?) {
+    private class LiveBlur(val source: View, val snapshot: (() -> Bitmap?)?) {
         val panes: MutableSet<View> = Collections.newSetFromMap(WeakHashMap())
         var blurred: Bitmap? = null
+        private var pixels = IntArray(0)
+        private var scratch = IntArray(0)
         private val handler = Handler(Looper.getMainLooper())
         private val paint = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
         private val sourceLoc = IntArray(2)
         private val paneLoc = IntArray(2)
         private val dst = RectF()
+        private var drawSource: View = source
 
         private val tick = object : Runnable {
             override fun run() {
                 if (!source.isAttachedToWindow) return
-                refresh()
-                panes.forEach { it.invalidate() }
-                handler.postDelayed(this, 80)
+                if (refresh()) panes.forEach { it.invalidate() }
+                handler.postDelayed(this, 66)
             }
         }
 
@@ -198,28 +212,86 @@ object FrostedGlass {
             if (source.isAttachedToWindow) handler.post(tick)
         }
 
-        private fun refresh() {
-            val full = runCatching { snapshot() }.getOrNull() ?: return
-            if (full.width < 16 || full.height < 16) return
-            // shrinking a lot and scaling back up with filtering gives a smooth blur cheaply
-            val small = Bitmap.createScaledBitmap(full, full.width / 16, full.height / 16, true)
-            val smaller = Bitmap.createScaledBitmap(small, max(1, small.width / 2),
-                max(1, small.height / 2), true)
-            if (small !== full) small.recycle()
-            full.recycle()
-            blurred?.recycle()
-            blurred = smaller
+        private fun findTexture(view: View): TextureView? {
+            if (view is TextureView) return view
+            if (view is ViewGroup) {
+                for (i in 0 until view.childCount) findTexture(view.getChildAt(i))?.let { return it }
+            }
+            return null
+        }
+
+        private fun refresh(): Boolean {
+            val target = findTexture(source) ?: source
+            if (target.width == 0) return false
+            val w = max(1, target.width / 14)
+            val h = max(1, target.height / 14)
+            var bitmap = blurred
+            if (bitmap == null || bitmap.width != w || bitmap.height != h) {
+                bitmap?.recycle()
+                bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+                blurred = bitmap
+            }
+            val texture = findTexture(source)
+            drawSource = texture ?: source
+            if (texture != null && texture.isAvailable) {
+                // GPU copy, scaled down on the way
+                texture.getBitmap(bitmap) ?: return false
+            } else {
+                val full = snapshot?.invoke() ?: return false
+                Canvas(bitmap).drawBitmap(full, null, Rect(0, 0, w, h), paint)
+                full.recycle()
+            }
+            boxBlur(bitmap, 2)
+            return true
+        }
+
+        /** Two-pass box blur on the tiny bitmap (a few thousand pixels, so it's quick). */
+        private fun boxBlur(bitmap: Bitmap, radius: Int) {
+            val w = bitmap.width
+            val h = bitmap.height
+            if (pixels.size != w * h) {
+                pixels = IntArray(w * h)
+                scratch = IntArray(w * h)
+            }
+            bitmap.getPixels(pixels, 0, w, 0, 0, w, h)
+            pass(pixels, scratch, w, h, radius, true)
+            pass(scratch, pixels, w, h, radius, false)
+            bitmap.setPixels(pixels, 0, w, 0, 0, w, h)
+        }
+
+        private fun pass(src: IntArray, out: IntArray, w: Int, h: Int, r: Int, horizontal: Boolean) {
+            val lines = if (horizontal) h else w
+            val len = if (horizontal) w else h
+            for (line in 0 until lines) {
+                for (i in 0 until len) {
+                    var rs = 0
+                    var gs = 0
+                    var bs = 0
+                    var n = 0
+                    for (k in -r..r) {
+                        val j = (i + k).coerceIn(0, len - 1)
+                        val c = if (horizontal) src[line * w + j] else src[j * w + line]
+                        rs += (c shr 16) and 0xff
+                        gs += (c shr 8) and 0xff
+                        bs += c and 0xff
+                        n++
+                    }
+                    val idx = if (horizontal) line * w + i else i * w + line
+                    out[idx] = (0xff shl 24) or ((rs / n) shl 16) or ((gs / n) shl 8) or (bs / n)
+                }
+            }
         }
 
         /** Draws the blurred source lined up with where [pane] sits on screen. */
         fun drawBehind(canvas: Canvas, pane: View) {
             val bitmap = blurred ?: return
             if (bitmap.isRecycled) return
-            source.getLocationOnScreen(sourceLoc)
+            val from = drawSource
+            from.getLocationOnScreen(sourceLoc)
             pane.getLocationOnScreen(paneLoc)
             val left = (sourceLoc[0] - paneLoc[0]).toFloat()
             val top = (sourceLoc[1] - paneLoc[1]).toFloat()
-            dst.set(left, top, left + source.width, top + source.height)
+            dst.set(left, top, left + from.width, top + from.height)
             canvas.drawBitmap(bitmap, null, dst, paint)
         }
     }
@@ -263,9 +335,12 @@ object FrostedGlass {
         override fun onStateChange(state: IntArray) = inner.setState(state)
         override fun isStateful() = inner.isStateful
         override fun getOutline(outline: Outline) = inner.getOutline(outline)
+        // apps that fade their bars in and out set 0..255; keep that relative to the glass
         override fun setAlpha(alpha: Int) {
-            inner.alpha = alpha
+            inner.alpha = alpha * PANE_ALPHA / 255
         }
+
+        override fun getAlpha() = 255
 
         override fun setColorFilter(colorFilter: ColorFilter?) {
             inner.colorFilter = colorFilter
