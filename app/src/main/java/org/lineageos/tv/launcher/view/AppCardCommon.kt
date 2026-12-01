@@ -115,6 +115,11 @@ abstract class AppCardCommon @JvmOverloads constructor(
             popupMenu.menu.removeItem(R.id.menu_remove_favorite)
         }
 
+        // LightningOS: only offer hidden apps when some are hidden
+        if (org.lineageos.tv.launcher.utils.AppListPrefs.hidden(context).isEmpty()) {
+            popupMenu.menu.removeItem(R.id.menu_hidden_apps)
+        }
+
         // Disable uninstall on certain packages
         if (!uninstallable) {
             popupMenu.menu.removeItem(R.id.menu_uninstall)
@@ -134,6 +139,21 @@ abstract class AppCardCommon @JvmOverloads constructor(
 
                 R.id.menu_remove_favorite -> {
                     AppManager.toggleFavoriteApp(context, packageName, false)
+                    true
+                }
+
+                R.id.menu_hide_app -> {
+                    org.lineageos.tv.launcher.utils.AppListPrefs.setHidden(context, packageName, true)
+                    true
+                }
+
+                R.id.menu_hidden_apps -> {
+                    org.lineageos.tv.launcher.utils.AppListDialogs.showHiddenApps(context)
+                    true
+                }
+
+                R.id.menu_sort_apps -> {
+                    org.lineageos.tv.launcher.utils.AppListDialogs.showSort(context)
                     true
                 }
 

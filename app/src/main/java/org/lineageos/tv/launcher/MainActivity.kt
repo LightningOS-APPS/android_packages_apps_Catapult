@@ -129,8 +129,13 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
 
         lifecycleScope.launch {
             lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                model.installedApps.collectLatest {
-                    allAppsAdapter.submitList(it)
+                // LightningOS: hide and sort All apps
+                model.installedApps.combine(
+                    org.lineageos.tv.launcher.utils.AppListPrefs.changes(this@MainActivity)
+                ) { apps, _ -> apps }.collectLatest {
+                    allAppsAdapter.submitList(
+                        org.lineageos.tv.launcher.utils.AppListPrefs.apply(this@MainActivity, it)
+                    )
 
                     if (it.isNotEmpty()) {
                         AppManager.updateFavoriteApps(this@MainActivity, it)

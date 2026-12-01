@@ -74,6 +74,11 @@
             </intent-filter>
         </activity>
 
+        <!-- LightningOS: sleep timer -->
+        <receiver
+            android:name=".SleepTimerReceiver"
+            android:exported="false" />
+
         <!-- LightningOS: What's new -->
         <activity
             android:name=".ChangelogActivity"

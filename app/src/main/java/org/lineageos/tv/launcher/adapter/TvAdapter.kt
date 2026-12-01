@@ -47,6 +47,7 @@ abstract class TvAdapter<L : Launchable, C : Card> : ListAdapter<L, TvAdapter<L,
         context.startActivity(card.launchIntent)
         // LightningOS: for the Continue card
         org.lineageos.tv.launcher.utils.RecentApp.record(context, card.packageName)
+        org.lineageos.tv.launcher.utils.AppListPrefs.recordLaunch(context, card.packageName)
     }
 
     open fun handleLongClick(card: C) = false

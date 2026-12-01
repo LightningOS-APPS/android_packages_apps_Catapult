@@ -6,4 +6,18 @@
 <resources>
     <string name="continue_watching">Continue</string>
     <string name="open">Open</string>
+    <!-- Hide and sort -->
+    <string name="hide_app">Hide</string>
+    <string name="hidden_apps">Hidden apps</string>
+    <string name="save">Save</string>
+    <string name="sort_apps">Sort apps</string>
+    <string name="sort_name">A to Z</string>
+    <string name="sort_most_used">Most used</string>
+    <string name="sort_recently_installed">Recently installed</string>
+
+    <!-- Sleep timer -->
+    <string name="sleep_timer">Sleep timer</string>
+    <string name="sleep_timer_off">Off</string>
+    <string name="sleep_timer_minutes">%1$d minutes</string>
+    <string name="sleep_timer_remaining">Sleeping in %1$d min</string>
 </resources>

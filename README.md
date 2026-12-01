@@ -13,8 +13,13 @@ This fork of the LineageOS Android TV launcher has a Material 3 Expressive redes
 - Pill-shaped search, notifications and settings buttons, and a bigger clock
 - Larger row titles with their own space above the cards
 
+**All apps**
+- Hide apps: long-press an app and choose Hide. Long-press any app and choose Hidden apps to bring them back
+- Sort apps A to Z, by most used, or by recently installed (long-press an app, then Sort apps)
+
 **Quick panel**
 - Rounder, taller tiles and a bigger clock
+- Sleep timer: turn the TV off after 15, 30, 60, 90 or 120 minutes (system builds only)
 - What's new button
 
 **What's new**

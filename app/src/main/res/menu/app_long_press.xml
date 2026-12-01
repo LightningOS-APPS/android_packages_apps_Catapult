@@ -21,4 +21,20 @@
         android:icon="@drawable/ic_delete"
         android:iconTint="@android:color/white"
         android:title="@string/uninstall" />
+    <!-- LightningOS -->
+    <item
+        android:id="@+id/menu_hide_app"
+        android:icon="@drawable/ic_visibility_off"
+        android:iconTint="@android:color/white"
+        android:title="@string/hide_app" />
+    <item
+        android:id="@+id/menu_hidden_apps"
+        android:icon="@drawable/ic_visibility"
+        android:iconTint="@android:color/white"
+        android:title="@string/hidden_apps" />
+    <item
+        android:id="@+id/menu_sort_apps"
+        android:icon="@drawable/ic_sort"
+        android:iconTint="@android:color/white"
+        android:title="@string/sort_apps" />
 </menu>

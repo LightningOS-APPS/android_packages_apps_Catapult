@@ -16,6 +16,9 @@
         <item>Pill-shaped search, notifications and settings buttons, and a bigger clock</item>
         <item>Larger row titles</item>
         <item>Quick panel with rounder, taller tiles and a bigger clock</item>
+        <item>Hide apps: long-press an app and choose Hide; bring them back from Hidden apps</item>
+        <item>Sort All apps A to Z, by most used or by recently installed (long-press an app, Sort apps)</item>
+        <item>Sleep timer in the quick panel: 15 minutes to 2 hours</item>
         <item>What\'s new screen, opened from the quick panel</item>
         <item>Crash reports appear on screen with a Copy button</item>
     </string-array>

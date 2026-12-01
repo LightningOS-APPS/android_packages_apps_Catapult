@@ -69,6 +69,14 @@ class SystemOptionsActivity : ModalActivity(R.layout.activity_system_options),
     private val settingsButton by lazy { findViewById<MaterialButton>(R.id.settingsMaterialButton)!! }
     private val sleepMaterialButton by lazy { findViewById<MaterialButton>(R.id.sleepMaterialButton)!! }
     private val whatsNewButton by lazy { findViewById<MaterialButton>(R.id.whatsNewMaterialButton)!! }
+    private val sleepTimerButton by lazy { findViewById<MaterialButton>(R.id.sleepTimerMaterialButton)!! }
+
+    // LightningOS
+    private fun updateSleepTimerButton() {
+        sleepTimerButton.text = SleepTimer.remainingMinutes(this)?.let {
+            getString(R.string.sleep_timer_remaining, it)
+        } ?: getString(R.string.sleep_timer)
+    }
 
     private val notificationAdapter: NotificationAdapter by lazy { NotificationAdapter(this) }
 
@@ -129,9 +137,16 @@ class SystemOptionsActivity : ModalActivity(R.layout.activity_system_options),
                 val wm = WindowManagerGlobal.getWindowManagerService()
                 wm?.showGlobalActions()
             }
+
+            // LightningOS: sleep timer
+            updateSleepTimerButton()
+            sleepTimerButton.setOnClickListener {
+                SleepTimer.showDialog(this) { updateSleepTimerButton() }
+            }
         } else {
             sleepMaterialButton.visibility = View.GONE
             powerMaterialButton.visibility = View.GONE
+            sleepTimerButton.visibility = View.GONE
         }
 
         // Wi-Fi callbacks
