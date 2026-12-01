@@ -32,6 +32,17 @@ abstract class Card @JvmOverloads constructor(
         clipChildren = false
     }
 
+    // LightningOS: the inflated layout's root is marked clickable, which swallowed touch
+    // taps before they reached this card's click listener. Remotes use key events, so
+    // only touch was affected.
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        findViewById<View>(R.id.card_container)?.takeIf { it !== this }?.apply {
+            isClickable = false
+            isLongClickable = false
+        }
+    }
+
     open fun setCardInfo(appInfo: Launchable) {
         label = appInfo.label
         packageName = appInfo.packageName

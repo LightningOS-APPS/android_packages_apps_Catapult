@@ -310,6 +310,11 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
             slideEdge = Gravity.START
             duration = 400
         }
+        // LightningOS: on touch screens there's no focus, so a tap opens the assistant
+        assistantHintImageView.setOnClickListener {
+            runCatching { startActivity(assistIntent) }
+        }
+
         assistantHintImageView.setOnFocusChangeListener { _, hasFocus ->
             if (hasFocus) {
                 transition.removeTarget(assistantHintImageView)
