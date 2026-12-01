@@ -182,6 +182,11 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        // LightningOS: What's new, once after each update
+        if (savedInstanceState == null) {
+            ChangelogActivity.showIfUpdated(this)
+        }
+
         settingButton.setOnClickListener {
             startActivity(Intent(android.provider.Settings.ACTION_SETTINGS))
         }

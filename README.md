@@ -1,0 +1,30 @@
+# Catapult
+
+## LightningOS: Material 3 Expressive
+
+![Catapult screenshots](screenshots/catapult_screenshots.jpg)
+
+This fork of the LineageOS Android TV launcher has a Material 3 Expressive redesign.
+
+**Home screen**
+- Apps without a TV banner get a card tinted with their icon's colour, with the app name inside
+- Rounder cards; the focused card grows and gets a coloured ring
+- Continue card at the top reopens the last app you launched from Catapult
+- Pill-shaped search, notifications and settings buttons, and a bigger clock
+- Larger row titles with their own space above the cards
+
+**Quick panel**
+- Rounder, taller tiles and a bigger clock
+- What's new button
+
+**What's new**
+- A changelog screen, opened from the quick panel, that also opens once after each update
+- To add a release, add a string array to `res/values/changelog.xml`, list it at the top of `RELEASES` in `ChangelogActivity.kt`, and raise `versionCode`
+
+**Crash reports**
+- If Catapult crashes, a screen shows the error with a Copy button, so it can be reported without adb
+
+**Building**
+- In the ROM tree: `m Catapult` (platform-signed, privileged, as before)
+- For quick testing: `./gradlew :app:assembleDebug`. This builds a separate `org.lineageos.tv.launcher.dev` app
+- The debug build also installs on phones for UI testing: Android TV isn't required, it has an app drawer icon, and it runs in landscape. TV rows (Watch Next, channels) are empty on phones. The ROM build is unchanged

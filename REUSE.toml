@@ -17,3 +17,9 @@ path = "gradle/wrapper/**"
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2007-2023 Gradle, Inc."
 SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["README.md", "screenshots/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "LightningOS"
+SPDX-License-Identifier = "Apache-2.0"

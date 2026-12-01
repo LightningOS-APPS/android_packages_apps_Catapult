@@ -74,6 +74,12 @@
             </intent-filter>
         </activity>
 
+        <!-- LightningOS: What's new -->
+        <activity
+            android:name=".ChangelogActivity"
+            android:exported="false"
+            android:label="@string/whats_new" />
+
         <!-- LightningOS: crash report screen, in its own process so it survives a crash -->
         <activity
             android:name=".CrashActivity"

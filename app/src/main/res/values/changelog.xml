@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: LightningOS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="whats_new">What\'s new</string>
+    <string name="changelog_version">Version %1$s</string>
+
+    <!-- Newest first. Add a new array and list it in ChangelogActivity.kt for each release. -->
+    <string name="changelog_1_0_title">LightningOS redesign</string>
+    <string-array name="changelog_1_0">
+        <item>Apps without a TV banner get a card tinted with their icon\'s colour, with their name inside</item>
+        <item>Rounder cards; the focused card grows and gets a coloured ring</item>
+        <item>Continue card at the top reopens the last app you used</item>
+        <item>Pill-shaped search, notifications and settings buttons, and a bigger clock</item>
+        <item>Larger row titles</item>
+        <item>Quick panel with rounder, taller tiles and a bigger clock</item>
+        <item>What\'s new screen, opened from the quick panel</item>
+        <item>Crash reports appear on screen with a Copy button</item>
+    </string-array>
+</resources>

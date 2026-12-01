@@ -68,6 +68,7 @@ class SystemOptionsActivity : ModalActivity(R.layout.activity_system_options),
     private val powerMaterialButton by lazy { findViewById<MaterialButton>(R.id.powerMaterialButton)!! }
     private val settingsButton by lazy { findViewById<MaterialButton>(R.id.settingsMaterialButton)!! }
     private val sleepMaterialButton by lazy { findViewById<MaterialButton>(R.id.sleepMaterialButton)!! }
+    private val whatsNewButton by lazy { findViewById<MaterialButton>(R.id.whatsNewMaterialButton)!! }
 
     private val notificationAdapter: NotificationAdapter by lazy { NotificationAdapter(this) }
 
@@ -75,6 +76,11 @@ class SystemOptionsActivity : ModalActivity(R.layout.activity_system_options),
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // LightningOS
+        whatsNewButton.setOnClickListener {
+            startActivity(android.content.Intent(this, ChangelogActivity::class.java))
+        }
 
         // Animate
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {

@@ -76,7 +76,7 @@
                 android:clipToPadding="false"
                 android:paddingStart="16dp"
                 android:paddingEnd="16dp"
-                android:weightSum="4">
+                android:weightSum="5">
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/sleepMaterialButton"
@@ -98,6 +98,18 @@
                     app:icon="@drawable/ic_settings"
                     app:iconPadding="0dp" />
 
+                <!-- LightningOS -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/whatsNewMaterialButton"
+                    style="@style/SystemOptionsButtonStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:contentDescription="@string/whats_new"
+                    android:tooltipText="@string/whats_new"
+                    app:icon="@drawable/ic_info"
+                    app:iconPadding="0dp" />
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/powerMaterialButton"
                     style="@style/SystemOptionsButtonStyle"
